@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CryptoPunks with their V1 and V2 tokens in the same wallet.">
+<link rel="canonical" href="https://punkspunkspunks.com/pairs/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Paired Punks · PunksPunksPunks</title>
+<style>
+:root{--ink:#171916;--meta:#73776e;--line:#dedfd9;--green:#66a670;--blue:#638596;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.5}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.wrap{max-width:1160px;margin:auto;padding:30px 40px 36px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:23px;border-bottom:1px solid var(--line)}
+.hub img{display:block;width:112px;height:auto;image-rendering:pixelated}
+.back{font:11px var(--mono);text-decoration:none;color:var(--meta)}
+.back:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:46px 0 35px}
+h1{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:18px;row-gap:10px;font-size:64px;letter-spacing:-.055em;line-height:1.05;margin:0 0 19px;font-weight:750}
+.wordmark{white-space:nowrap}
+.paired{color:var(--green)}
+.punks{color:var(--blue)}
+.versions{color:#111;font-size:.45em;letter-spacing:-.03em;white-space:nowrap;font-variant-emoji:text}
+.lede{max-width:465px;font-size:17px;line-height:1.65;color:#53584e;margin:0}
+.total{text-align:right;min-width:260px}
+.total-number{display:block;font-size:96px;line-height:1;letter-spacing:-.075em;font-weight:700;font-variant-numeric:tabular-nums}
+.total-caption{font:12px var(--mono);color:var(--meta);margin:12px 0 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;padding-top:18px;border-top:1px solid var(--line)}
+.snapshot{font:11px var(--mono);color:var(--meta)}
+.search{display:flex;align-items:center;border-bottom:1px solid #a7aca1;gap:8px;padding:7px 0;color:var(--meta);width:180px}
+.search svg{width:14px;height:14px;flex:none}
+.search input{border:0;background:transparent;min-width:0;width:100%;font:11px var(--mono);color:var(--ink);border-radius:0}
+.search:focus-within{border-color:var(--green)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.card{display:block;position:relative;text-decoration:none}
+.portrait{display:block;width:100%;aspect-ratio:1;background-color:#638596;background-image:url('/pairs/punks.png');background-size:10000% 10000%;image-rendering:pixelated}
+.card-id{position:absolute;inset:auto 0 0;padding:7px 9px;background:#171916c9;color:#fff;font:500 12px var(--mono);opacity:0;pointer-events:none;transition:opacity .13s}
+.card:hover .card-id,.card:focus-visible .card-id{opacity:1}
+.empty{padding:45px 0;color:var(--meta);text-align:center;font:13px var(--mono)}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font:10px var(--mono);color:var(--meta)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(min-width:1500px){.wrap{padding-top:40px}}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wrap{padding-inline:28px}
+  .hero{gap:20px}
+  h1{font-size:56px}
+  .total-number{font-size:82px}
+  .total{min-width:230px}
+}
+@media(max-width:700px){
+  .wrap{padding:23px 20px}
+  .mast{padding-bottom:20px}
+  .back{font-size:10px}
+  .hero{grid-template-columns:1fr;padding:30px 0 25px;gap:22px}
+  h1{font-size:51px;margin-bottom:13px}
+  .lede{font-size:15px;line-height:1.7}
+  .total{text-align:left;min-width:0;display:flex;align-items:baseline;gap:15px}
+  .total-number{font-size:64px}
+  .total-caption{margin:0;font-size:11px}
+  .toolbar{gap:12px}
+  .snapshot{font-size:10px}
+  .search{width:155px}
+  .search input{font-size:10px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .card-id{font-size:11px;padding:5px 6px}
+  .foot{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <a class="hub" href="https://punkspunkspunks.com" aria-label="PunksPunksPunks home"><img src="/images/logos/punkspunkspunks-logo.svg" alt="PunksPunksPunks" width="112" height="58"></a>
+    <a class="back" href="https://punkspunkspunks.com">← Back to the projects</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title"><span class="wordmark"><span class="paired">Paired</span><span class="punks">Punks</span></span><span class="versions">V1🤝V2</span></h1>
+        <p class="lede">CryptoPunks with their V1 and V2 tokens in the same wallet.</p>
+      </div>
+      <div class="total"><strong class="total-number" id="total">__PAIRS_COUNT__</strong><p class="total-caption">in <span id="wallets">__PAIRS_WALLETS__</span> wallets</p></div>
+    </section>
+    <section aria-label="Paired CryptoPunks">
+      <div class="toolbar">
+        <span class="snapshot" id="snapshot">As of __PAIRS_DATE__</span>
+        <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input id="search" type="search" placeholder="Find a punk number" aria-label="Find a punk by number" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="empty" role="status" hidden>No matching punks.</p>
+    </section>
+  </main>
+  <footer class="foot">By <a href="https://seanbonner.com">Sean Bonner</a></footer>
+</div>
+<script>
+const {pairs,syncedAt}=__PAIRS_DATA__;
+const $=s=>document.querySelector(s),format=n=>n.toLocaleString('en-US');
+$('#total').textContent=format(pairs.length);
+$('#wallets').textContent=format(new Set(pairs.map(p=>p.wallet.toLowerCase())).size);
+$('#snapshot').textContent='As of '+new Date(syncedAt*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'UTC',timeZoneName:'short'});
+function render(){
+  const query=$('#search').value.trim().replace(/^#/, '');
+  const matches=pairs.filter(p=>!query||String(p.id).includes(query));
+  $('#grid').replaceChildren(...matches.map(p=>{
+    const li=document.createElement('li'),a=document.createElement('a');
+    a.className='card';a.href=`https://punkfinder.com/${p.id}`;a.target='_blank';a.rel='noopener';
+    a.setAttribute('aria-label',`Punk ${p.id} on PunkFinder`);
+    a.title=`Punk #${p.id}`;
+    const x=p.id%100,y=Math.floor(p.id/100);
+    a.innerHTML=`<span class="portrait" role="img" aria-label="CryptoPunk ${p.id}" style="background-position:${x/99*100}% ${y/99*100}%"></span><span class="card-id" aria-hidden="true">#${p.id}</span>`;
+    li.append(a);return li;
+  }));
+  $('#empty').hidden=matches.length!==0;
+}
+$('#search').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

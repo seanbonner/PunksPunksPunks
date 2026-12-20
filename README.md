@@ -36,6 +36,16 @@ it yet. Remove both when it's announced. Imports use absolute `/sales/...` paths
 so they resolve no matter which URL form serves the page (Pages redirects
 `/sales` to `/sales/`).
 
+## /pairs (Paired Punks)
+
+A count and grid of punk numbers whose V1 and V2 tokens share the same wallet,
+using the indexer's resolved `owner` for both collections. All wrapping
+combinations qualify. The page displays its snapshot date.
+
+`npm run sync-pairs` refreshes `_data/cached/pairs.json` from the public Punks
+Market indexer. Commit that snapshot to deploy an update. `build.mjs` injects it
+into `src/pairs/index.html` and copies the punk image sheet to `_site/pairs/`.
+
 ## Notes
 
 - `scripts/sync-data.mjs` reads BurnedPunks/punks, MuseumPunks/punks and
