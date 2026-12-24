@@ -76,7 +76,10 @@ img { display: block; }
 .door { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .door a { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; text-decoration: none; height: 100%; transition: background 120ms; }
 .door a:hover { background: #faf9f7; }
-.door__logo { display: block; width: 280px; max-width: 100%; height: 76px; }
+/* Optical sizes: balance the lettering, including Sold's taller angled stamp. */
+.door__logo { display: block; width: 280px; max-width: 100%; height: 56px; }
+.door__logo--sold { width: 200px; }
+.door__logo--paired { width: 240px; }
 .door__word { font: 700 40px 'IBM Plex Sans', var(--sans); letter-spacing: .02em; }
 .door__word .dot { fill: var(--accent); }
 .door__word--paired { font-size: 48px; font-weight: 750; letter-spacing: -.055em; }
@@ -133,14 +136,14 @@ img { display: block; }
 
   <ul class="doors" role="list">
     <li class="door"><a href="/sales/">
-      <svg class="door__logo" viewBox="260 149 1849 466" preserveAspectRatio="xMinYMid" role="img" aria-label="Sold Punks">
+      <svg class="door__logo door__logo--sold" viewBox="260 149 1849 466" preserveAspectRatio="xMinYMid" role="img" aria-label="Sold Punks">
         <image href="/images/logos/soldpunks-logo.png" width="2172" height="724" />
       </svg>
       <p class="door__hook">Every CryptoPunk sold in the last 24 hours. V1 and V2, native and wrapped, with prices and sale history.</p>
       <span class="door__meta">live · /sales</span>
     </a></li>
     <li class="door"><a href="/pairs/">
-      <svg class="door__logo" viewBox="0 -48 280 60" preserveAspectRatio="xMinYMid" role="img" aria-label="Paired Punks" data-text-logo>
+      <svg class="door__logo door__logo--paired" viewBox="0 -48 280 60" preserveAspectRatio="xMinYMid" role="img" aria-label="Paired Punks" data-text-logo>
         <text class="door__word door__word--paired" x="0" y="0"><tspan class="paired">Paired</tspan><tspan class="punks">Punks</tspan></text>
       </svg>
       <p class="door__hook">CryptoPunks with their V1 and V2 tokens in the same wallet. A snapshot of paired punks across all wrapping combinations.</p>
@@ -154,7 +157,7 @@ img { display: block; }
       <span class="door__meta">live · punkfinder.com</span>
     </a></li>
     <li class="door"><a href="https://lostpunks.com">
-      <svg class="door__logo" viewBox="101 0 874 130" preserveAspectRatio="xMinYMid" role="img" aria-label="Lost Punks">
+      <svg class="door__logo" viewBox="0 0 975 130" preserveAspectRatio="xMinYMid" role="img" aria-label="Lost Punks">
         <image href="/images/logos/lostpunks.gif" width="975" height="130" />
       </svg>
       <p class="door__hook" id="hook-lost"></p>
