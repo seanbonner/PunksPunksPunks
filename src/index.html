@@ -30,21 +30,21 @@
 html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
 a { color: inherit; }
 img { display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 56px 20px 40px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 28px 36px; }
 
 /* Masthead */
-.mast { text-align: center; margin-bottom: 36px; }
+.mast { display: flex; align-items: center; gap: 28px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--hair); }
 .mast__word { font-family: 'IBM Plex Sans', var(--sans); font-weight: 700; font-size: clamp(28px, 7vw, 44px); letter-spacing: .02em; line-height: 1; margin: 0; }
-.mast__logo { display: block; height: 56px; width: auto; margin: 0 auto; image-rendering: pixelated; }
-.mast__line { color: #333; max-width: 520px; margin: 14px auto 0; font-size: .98rem; }
+.mast__logo { display: block; height: 48px; width: auto; image-rendering: pixelated; }
+.mast__line { color: #333; max-width: 620px; margin: 0; font-size: .98rem; }
 
 /* Console */
-.console { display: flex; border: 2px solid var(--ink); }
+.console { display: flex; max-width: 720px; margin: 0 auto; border: 2px solid var(--ink); }
 .console label { font-family: var(--mono); font-size: 12px; text-transform: lowercase; padding: 0 14px; display: flex; align-items: center; border-right: 1px solid var(--hair); color: var(--meta); white-space: nowrap; }
-.console input { flex: 1; min-width: 0; border: 0; font: 500 20px/1 var(--mono); padding: 16px 14px; outline: none; background: transparent; }
+.console input { flex: 1; min-width: 0; border: 0; font: 500 20px/1 var(--mono); padding: 14px; outline: none; background: transparent; }
 .console button { border: 0; background: var(--ink); color: #fff; font: 700 15px var(--sans); padding: 0 22px; cursor: pointer; }
 .console:focus-within { box-shadow: 0 0 0 3px rgba(196,68,26,.18); }
-.hint { font-family: var(--mono); font-size: 12px; color: var(--meta); margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hint { max-width: 720px; font-family: var(--mono); font-size: 11px; color: var(--meta); margin: 8px auto 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .hint button { font: inherit; color: var(--ink); background: var(--tag); border: 0; padding: 2px 8px; cursor: pointer; }
 .hint button:hover { background: #e4e2dc; }
 
@@ -71,11 +71,13 @@ img { display: block; }
 .card__note { font-family: var(--mono); font-size: 11px; color: var(--meta); padding: 8px 16px; border-top: 1px solid var(--hair); }
 .err { color: var(--burned); font-family: var(--mono); font-size: 13px; padding: 14px 16px; }
 
-/* Doors */
-.doors { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
-.door { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-.door a { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; text-decoration: none; height: 100%; transition: background 120ms; }
-.door a:hover { background: #faf9f7; }
+/* Project directory */
+.doors { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; border-top: 1px solid var(--hair); }
+.door { min-width: 0; border-bottom: 1px solid var(--hair); }
+.door a { display: grid; grid-template-rows: 56px 1fr auto; gap: 10px; padding: 18px 0; text-decoration: none; height: 100%; }
+.door a:hover .door__hook { color: var(--ink); }
+.door a:hover .door__meta { color: var(--accent); }
+.door a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 /* Optical sizes: balance the lettering, including Sold's taller angled stamp. */
 .door__logo { display: block; width: 280px; max-width: 100%; height: 56px; }
 .door__logo--sold { width: 200px; }
@@ -89,24 +91,26 @@ img { display: block; }
 .door__meta { margin-top: auto; font-family: var(--mono); font-size: 11px; color: var(--meta); }
 
 /* Story */
-.story { margin-top: 56px; display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start; }
-.story__img { width: 120px; height: 120px; background: #f6f5f2; image-rendering: pixelated; }
+.story { max-width: 720px; margin: 36px auto 0; display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
+.story__img { width: 96px; height: 96px; background: #f6f5f2; image-rendering: pixelated; }
 .story__kicker { font-family: var(--mono); font-size: 11px; color: var(--meta); margin: 0 0 6px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .story__kicker button { font: inherit; border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .story__text { margin: 0 0 8px; font-size: 1.02rem; }
 .story__link { font-size: .92rem; }
 
-.foot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--hair); font-size: .9rem; color: #333; }
+.foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hair); font-size: .9rem; color: #333; }
 .foot p { margin: 0 0 8px; }
 .foot .mock { font-family: var(--mono); font-size: 11px; color: var(--meta); }
 
-@media (max-width: 900px) {
-  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) {
+  .doors { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
-  .wrap { padding: 36px 16px 32px; }
-  .mast__logo { height: 44px; }
+  .wrap { padding: 24px 18px 32px; }
+  .mast { gap: 20px; padding-bottom: 20px; margin-bottom: 20px; }
+  .mast__logo { height: 40px; }
+  .mast__line { font-size: .88rem; }
   .console label { display: none; }
   .console input { font-size: 18px; padding: 14px 12px; }
   .console button { padding: 0 16px; }
@@ -115,7 +119,9 @@ img { display: block; }
   .card__id { font-size: 24px; }
   .card__go a { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--hair); }
   .card__go a:last-child { border-bottom: 0; }
-  .doors { grid-template-columns: 1fr; margin-top: 40px; }
+  .doors { margin-top: 24px; }
+  .door a { grid-template-rows: 48px 1fr auto; gap: 8px; padding: 16px 0; }
+  .door__logo { height: 48px; }
   .story { grid-template-columns: 80px 1fr; gap: 14px; margin-top: 40px; }
   .story__img { width: 80px; height: 80px; }
 }
@@ -138,7 +144,7 @@ img { display: block; }
 
   <section class="card" id="card" aria-live="polite"></section>
 
-  <ul class="doors" role="list">
+  <ul class="doors" role="list" aria-label="Projects">
     <li class="door"><a href="/sales/">
       <svg class="door__logo door__logo--sold" viewBox="260 149 1849 466" preserveAspectRatio="xMinYMid" role="img" aria-label="Sold Punks">
         <image href="/images/logos/soldpunks-logo.png" width="2172" height="724" />
