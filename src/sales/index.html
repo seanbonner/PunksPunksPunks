@@ -26,7 +26,8 @@ a:hover{text-decoration-color:currentColor}
 .wrap{max-width:760px;margin:0 auto;padding:36px 16px 64px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
 h1{margin:0;width:360px;max-width:100%;line-height:0}
-h1 img{display:block;width:100%;height:auto}
+/* Offset the approved artwork's 260px left margin within its 2172px canvas. */
+h1 img{display:block;width:100%;height:auto;transform:translateX(-11.9705%)}
 .updated{font:400 12px var(--mono);color:var(--meta);padding-bottom:4px}
 .lede{color:#333;font-size:15px;margin:16px 0 22px;max-width:58ch}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hair);margin:0 0 6px}
@@ -71,7 +72,7 @@ footer p{margin:10px 0 0}
 <div class="wrap">
   <header>
     <h1><img src="/images/logos/soldpunks-logo.png" alt="Sold Punks" width="2172" height="724"></h1>
-    <div class="updated" id="updated">Loading</div>
+    <div class="updated" id="updated">Checking sales…</div>
   </header>
   <p class="lede">Every CryptoPunk sold in the last 24 hours. Native &amp; Wrapped</p>
 
@@ -141,7 +142,10 @@ async function refresh() {
     SALES = await loadSales({ hours: HOURS });
     stats();
     render();
-    el.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+    el.textContent = SALES.length
+      ? `Latest sale ${span(Date.now() / 1000 - Math.max(...SALES.map((s) => s.ts)))} ago`
+      : `No sales in the last ${windowLabel}`;
+    el.title = "Time since the most recent sale. The feed is checked every minute.";
   } catch (e) {
     el.innerHTML = `<span class="error">Update failed: ${esc(e.message)}</span>`;
   }
