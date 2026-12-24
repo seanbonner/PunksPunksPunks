@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="A collection of CryptoPunks research projects by Sean Bonner: Burned Punks, Museum Punks, Lost Punks and PunkFinder.">
+<meta name="description" content="A collection of CryptoPunks research projects by Sean Bonner: Burned Punks, Museum Punks, Lost Punks, PunkFinder, Sold Punks and Paired Punks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -79,6 +79,10 @@ img { display: block; }
 .door img { height: 34px; width: auto; max-width: 100%; }
 .door__word { font: 700 40px/34px 'IBM Plex Sans', var(--sans); letter-spacing: .02em; height: 34px; white-space: nowrap; }
 .door__word .dot { color: var(--accent); }
+.door__logo--sold { display: block; width: 135px; height: 34px; max-width: 100%; }
+.door__word--paired { font-size: 34px; font-weight: 750; letter-spacing: -.055em; }
+.door__word--paired .paired { color: var(--live); }
+.door__word--paired .punks { color: var(--museum); }
 .door__hook { margin: 0; color: #333; font-size: .95rem; }
 .door__meta { margin-top: auto; font-family: var(--mono); font-size: 11px; color: var(--meta); }
 
@@ -149,6 +153,18 @@ img { display: block; }
       <img src="/images/logos/museumpunks.gif" alt="Museum Punks">
       <p class="door__hook" id="hook-museum"></p>
       <span class="door__meta">registry · museumpunks.com</span>
+    </a></li>
+    <li class="door"><a href="/sales/">
+      <svg class="door__logo--sold" viewBox="260 149 1849 466" width="135" height="34" role="img" aria-label="Sold Punks">
+        <image href="/images/logos/soldpunks-logo.png" width="2172" height="724" />
+      </svg>
+      <p class="door__hook">Every CryptoPunk sold in the last 24 hours. V1 and V2, native and wrapped, with prices and sale history.</p>
+      <span class="door__meta">live · /sales</span>
+    </a></li>
+    <li class="door"><a href="/pairs/">
+      <span class="door__word door__word--paired"><span class="paired">Paired</span><span class="punks">Punks</span></span>
+      <p class="door__hook">CryptoPunks with their V1 and V2 tokens in the same wallet. A snapshot of paired punks across all wrapping combinations.</p>
+      <span class="door__meta">snapshot · V1 + V2</span>
     </a></li>
   </ul>
 

@@ -31,10 +31,9 @@ as-is to `_site/sales/` by `build.mjs`. Entirely client-side: native sales from
 buyer == seller are Punks Market's intermediary fix; `sales.js` recovers the
 real buyer and seller.
 
-Soft launch: the page carries `noindex` and the hub front page doesn't link to
-it yet. Remove both when it's announced. Imports use absolute `/sales/...` paths
-so they resolve no matter which URL form serves the page (Pages redirects
-`/sales` to `/sales/`).
+Listed on the hub front page alongside the other projects. Imports use absolute
+`/sales/...` paths so they resolve no matter which URL form serves the page
+(Pages redirects `/sales` to `/sales/`).
 
 ## /pairs (Paired Punks)
 
