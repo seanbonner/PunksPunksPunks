@@ -76,13 +76,12 @@ img { display: block; }
 .door { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .door a { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; text-decoration: none; height: 100%; transition: background 120ms; }
 .door a:hover { background: #faf9f7; }
-.door img { height: 34px; width: auto; max-width: 100%; }
-.door__word { font: 700 40px/34px 'IBM Plex Sans', var(--sans); letter-spacing: .02em; height: 34px; white-space: nowrap; }
-.door__word .dot { color: var(--accent); }
-.door__logo--sold { display: block; width: 135px; height: 34px; max-width: 100%; }
-.door__word--paired { font-size: 34px; font-weight: 750; letter-spacing: -.055em; }
-.door__word--paired .paired { color: var(--live); }
-.door__word--paired .punks { color: var(--museum); }
+.door__logo { display: block; width: 280px; max-width: 100%; height: 76px; }
+.door__word { font: 700 40px 'IBM Plex Sans', var(--sans); letter-spacing: .02em; }
+.door__word .dot { fill: var(--accent); }
+.door__word--paired { font-size: 48px; font-weight: 750; letter-spacing: -.055em; }
+.door__word--paired .paired { fill: var(--live); }
+.door__word--paired .punks { fill: var(--museum); }
 .door__hook { margin: 0; color: #333; font-size: .95rem; }
 .door__meta { margin-top: auto; font-family: var(--mono); font-size: 11px; color: var(--meta); }
 
@@ -110,7 +109,6 @@ img { display: block; }
   .card__go a { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--hair); }
   .card__go a:last-child { border-bottom: 0; }
   .doors { grid-template-columns: 1fr; margin-top: 40px; }
-  .door__word { font-size: 34px; }
   .story { grid-template-columns: 80px 1fr; gap: 14px; margin-top: 40px; }
   .story__img { width: 80px; height: 80px; }
 }
@@ -134,37 +132,47 @@ img { display: block; }
   <section class="card" id="card" aria-live="polite"></section>
 
   <ul class="doors" role="list">
-    <li class="door"><a href="https://punkfinder.com">
-      <span class="door__word">PUNKFINDER<span class="dot">.</span></span>
-      <p class="door__hook">Who holds any punk right now, whether anyone&rsquo;s home, and how to reach them. V1 and V2, from public chain data.</p>
-      <span class="door__meta">live · punkfinder.com</span>
-    </a></li>
-    <li class="door"><a href="https://lostpunks.com">
-      <img src="/images/logos/lostpunks.gif" alt="Lost Punks">
-      <p class="door__hook" id="hook-lost"></p>
-      <span class="door__meta" id="meta-lost"></span>
-    </a></li>
-    <li class="door"><a href="https://burnedpunks.com">
-      <img src="/images/logos/burnedpunks-fire.gif" alt="Burned Punks">
-      <p class="door__hook" id="hook-burned"></p>
-      <span class="door__meta">registry · burnedpunks.com</span>
-    </a></li>
-    <li class="door"><a href="https://museumpunks.com">
-      <img src="/images/logos/museumpunks.gif" alt="Museum Punks">
-      <p class="door__hook" id="hook-museum"></p>
-      <span class="door__meta">registry · museumpunks.com</span>
-    </a></li>
     <li class="door"><a href="/sales/">
-      <svg class="door__logo--sold" viewBox="260 149 1849 466" width="135" height="34" role="img" aria-label="Sold Punks">
+      <svg class="door__logo" viewBox="260 149 1849 466" preserveAspectRatio="xMinYMid" role="img" aria-label="Sold Punks">
         <image href="/images/logos/soldpunks-logo.png" width="2172" height="724" />
       </svg>
       <p class="door__hook">Every CryptoPunk sold in the last 24 hours. V1 and V2, native and wrapped, with prices and sale history.</p>
       <span class="door__meta">live · /sales</span>
     </a></li>
     <li class="door"><a href="/pairs/">
-      <span class="door__word door__word--paired"><span class="paired">Paired</span><span class="punks">Punks</span></span>
+      <svg class="door__logo" viewBox="0 -48 280 60" preserveAspectRatio="xMinYMid" role="img" aria-label="Paired Punks" data-text-logo>
+        <text class="door__word door__word--paired" x="0" y="0"><tspan class="paired">Paired</tspan><tspan class="punks">Punks</tspan></text>
+      </svg>
       <p class="door__hook">CryptoPunks with their V1 and V2 tokens in the same wallet. A snapshot of paired punks across all wrapping combinations.</p>
       <span class="door__meta">snapshot · V1 + V2</span>
+    </a></li>
+    <li class="door"><a href="https://punkfinder.com">
+      <svg class="door__logo" viewBox="0 -40 300 50" preserveAspectRatio="xMinYMid" role="img" aria-label="PunkFinder" data-text-logo>
+        <text class="door__word" x="0" y="0">PUNKFINDER<tspan class="dot">.</tspan></text>
+      </svg>
+      <p class="door__hook">Who holds any punk right now, whether anyone&rsquo;s home, and how to reach them. V1 and V2, from public chain data.</p>
+      <span class="door__meta">live · punkfinder.com</span>
+    </a></li>
+    <li class="door"><a href="https://lostpunks.com">
+      <svg class="door__logo" viewBox="101 0 874 130" preserveAspectRatio="xMinYMid" role="img" aria-label="Lost Punks">
+        <image href="/images/logos/lostpunks.gif" width="975" height="130" />
+      </svg>
+      <p class="door__hook" id="hook-lost"></p>
+      <span class="door__meta" id="meta-lost"></span>
+    </a></li>
+    <li class="door"><a href="https://burnedpunks.com">
+      <svg class="door__logo" viewBox="0 0 1200 130" preserveAspectRatio="xMinYMid" role="img" aria-label="Burned Punks">
+        <image href="/images/logos/burnedpunks-fire.gif" width="1200" height="130" />
+      </svg>
+      <p class="door__hook" id="hook-burned"></p>
+      <span class="door__meta">registry · burnedpunks.com</span>
+    </a></li>
+    <li class="door"><a href="https://museumpunks.com">
+      <svg class="door__logo" viewBox="0 0 1300 130" preserveAspectRatio="xMinYMid" role="img" aria-label="Museum Punks">
+        <image href="/images/logos/museumpunks.gif" width="1300" height="130" />
+      </svg>
+      <p class="door__hook" id="hook-museum"></p>
+      <span class="door__meta">registry · museumpunks.com</span>
     </a></li>
   </ul>
 
@@ -185,6 +193,18 @@ img { display: block; }
 </div>
 
 <script>
+// Use the rendered glyph bounds, so font loading cannot change logo scale.
+function fitTextLogos() {
+  document.querySelectorAll('[data-text-logo]').forEach((logo) => {
+    const box = logo.querySelector('text').getBBox();
+    if (box.width > 0 && box.height > 0) {
+      logo.setAttribute('viewBox', `${box.x} ${box.y} ${box.width} ${box.height}`);
+    }
+  });
+}
+fitTextLogos();
+document.fonts.ready.then(fitTextLogos);
+
 const D = __HUB_DATA__;
 const IMG = (id) => `https://www.cryptopunks.app/api/punks/${id}/image?transparent=true&bg=ffffff`;
 const $ = (s) => document.querySelector(s);
